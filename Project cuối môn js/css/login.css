@@ -1,0 +1,181 @@
+ * {
+        box-sizing: border-box;
+        padding: 0;
+        margin: 0;
+      }
+      .top-navi {
+        display: flex;
+        padding: 20px;
+        width: 100%;
+        justify-content: space-between;
+        background-color: black;
+        position: sticky;
+        top: 0px;
+      }
+      .logo {
+        display: flex;
+        width: 50%;
+        gap: 10px;
+      }
+      .logo img {
+        height: 20px;
+        width: 25px;
+        margin-top: 17px;
+      }
+      .logo h1 {
+        font-size: 25px;
+        margin-top: 15px;
+      }
+      .navbar {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        align-items: center;
+      }
+      .navbar a {
+        margin-top: 10px;
+        text-decoration: none;
+        color: #cbd5e1;
+      }
+      .loginBtn {
+        padding: 10px;
+        background-color: #e70814;
+        border-color: transparent;
+        color: white;
+        border-radius: 10px;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        background: linear-gradient(
+          180deg,
+          rgba(35, 15, 17, 0.5) 0%,
+          rgba(35, 15, 17, 0.8) 100%
+        );
+        min-height: 100vh;
+      }
+      .loginForm {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        background-color: black;
+        width: 500px;
+        margin-top: 20px;
+        border-radius: 10px;
+      }
+      .loginForm label {
+        color: rgba(203, 213, 225, 1);
+        margin-bottom: 8px; 
+  display: block; 
+      }
+
+      .loginForm .banner {
+        width: 100%;
+        height: 159px;
+        overflow: hidden;
+      }
+
+      .loginForm .banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        border-radius: 10px;
+      }
+      .loginForm h2 {
+        margin-top: 20px;
+      }
+      .info {
+        display: flex;
+        flex-direction: column;
+        width: 80%;
+        gap: 10px;
+      }
+      .info h2 {
+        text-align: center;
+        font-size: 30px;
+      }
+      .person {
+        padding: 14.5px;
+        font-size: 16px;
+        background-color: rgba(39, 27, 27, 1);
+        border: 1px solid rgba(85, 58, 59, 1);
+        border-radius: 5px;
+        padding: 20px;
+      }
+      .password-option {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+        gap: 130px;
+        padding: 10px;
+      }
+      .check {
+        display: flex;
+        gap:5px;
+      }
+      .check p{
+        color:#94a3b8;
+      }
+      .loginSbmt {
+        width: 80%;
+        height: 48px;
+        margin-bottom: 10px;
+        color: white;
+        background-color: #e70814;
+        box-shadow: 0px 4px 6px -4px rgba(231, 8, 20, 0.25);
+        border: transparent;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        font-weight: 700;
+      }
+      .toRegister {
+        margin-bottom: 20px;
+      }
+      .wrong-error {
+        display: none;
+        color: #e70814;
+      }
+      .email-error {
+        display: none;
+        color: #e70814;
+      }
+      .pass-error {
+        display: none;
+        color: #e70814;
+      }
+      .input-wrapper {
+        position: relative;
+        width: 100%;
+        margin-top: 20px;
+      }
+      .input-wrapper .person {
+        width: 100%;
+        padding-right: 40px;
+      }
+
+      .input-icon {
+        position: absolute;
+        right: 10px;
+        top: 65%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+      }
+
+      .input-icon img {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+      }
+      input{
+        color:white;
+      }

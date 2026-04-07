@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - Rikkei Cinema</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../CSS/landingpage.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon"><img src="../pic/Icon.png" alt=""></i></span>
+                <span class="logo-text">Rikkei <span class="logo-cinema">Cinema</span></span>
+            </div>
+            <nav class="nav">
+                <a href="landingpage.html" class="nav-link active">Trang chủ</a>
+                <a href="#" class="nav-link">Phim</a>
+                <a href="#" class="nav-link">Rạp chiếu</a>
+            </nav>
+            <div class="nav-actions" id="navActions">
+                <a href="login.html" class="btn-login">Đăng nhập / Đăng ký</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <div class="hero-content">
+                <span class="badge">Đang Thịnh Hành</span>
+                <h1 class="hero-title">Dune: Hành Tinh Cát</h1>
+
+                <p class="hero-description">
+                    Câu chuyện về cuộc hành trình của Paul Atreides, một chàng trai trẻ tài năng
+                    và rực rỡ, sinh ra với số phận vĩ đại vượt quá sự hiểu biết của mình.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="btn-primary">
+                        🎟 Đặt Vé Ngay
+                    </button>
+
+                    <button class="btn-secondary" onclick="openTrailer()">
+                         <i class="fa-regular fa-circle-play"></i> Xem Trailer
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="movies-section">
+            <div class="section-header">
+                <h2 class="section-title">Phim Đang Chiếu</h2>
+                <a href="#" class="view-all">Xem tất cả <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="movies-grid" id="moviesGrid">
+            </div>
+        </section>
+
+        <section class="features-section">
+            <h2 class="section-title">Ưu Đãi Đặc Biệt</h2>
+            <p id="section-more">Khám phá các chương trình khuyến mãi và ưu đãi hấp dẫn dành riêng cho bạn.</p>
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="../assets/icons/index/icongiamgia.png" alt="">
+                    </div>
+                    <h3>Giảm 20% cho sinh viên</h3>
+                    <p>
+                        Áp dụng cho tất cả các suất chiếu 2D từ thứ 2 đến thứ 5 khi mang thẻ sinh viên.
+                    </p>
+                    <a href="#" class="feature-link">Xem chi tiết</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="../assets/icons/index/iconcombotietkiem.png" alt="">
+                    </div>
+                    <h3>Combo Bắp Nước Tiết Kiệm</h3>
+                    <p>
+                        Tiết kiệm đến 30% khi mua vé online kèm combo bắp nước.
+                    </p>
+                    <a href="#" class="feature-link">Xem chi tiết</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="../assets/icons/index/iconthethanhvienvip.png" alt="">
+                    </div>
+                    <h3>Thẻ Thành Viên VIP</h3>
+                    <p>
+                        Tích điểm đổi quà, miễn phí nâng cấp combo và vé mời định kỳ.
+                    </p>
+                    <a href="#" class="feature-link">Xem chi tiết</a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="why-section">
+            <h2 class="section-title">Tại sao chọn RikkeiEdu?</h2>
+
+            <div class="why-grid">
+
+                <div class="why-card">
+                    <div class="why-icon">
+                        <img src="../assets/icons/index/icontrainghiem.png" alt="">
+                    </div>
+                    <h3>Trải nghiệm đỉnh cao</h3>
+                    <p>
+                        Hệ thống âm thanh Dolby Atmos và màn hình IMAX mang đến trải nghiệm sống động.
+                    </p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">
+                        <img src="../assets/icons/index/icontien.png" alt="">
+                    </div>
+                    <h3>Giá vé hợp lý</h3>
+                    <p>
+                        Giá vé tốt cho học sinh, sinh viên và nhiều ưu đãi hấp dẫn.
+                    </p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">
+                        <img src="../assets/icons/index/icondatvemaybay.png" alt="">
+                    </div>
+                    <h3>Đặt vé nhanh chóng</h3>
+                    <p>
+                        Đặt vé online tiện lợi, chọn ghế dễ dàng chỉ trong vài bước.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        
+    </main>
+
+    <div class="modal" id="logoutModal">
+        <div class="modal-content">
+            <h2>Xác nhận đăng xuất</h2>
+            <p>Bạn có chắc chắn muốn đăng xuất khỏi tài khoản?</p>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeLogoutModal()">Hủy</button>
+                <button class="btn-confirm" onclick="confirmLogout()">Đăng xuất</button>
+            </div>
+        </div>
+    </div>
+    <section class="newsletter-section">
+            <div class="newsletter-container">
+                <div class="newsletter-text">
+                    <h2>Đăng ký thành viên CineEdu</h2>
+                    <p>Nhận ưu đãi vé xem phim và bắp nước hàng tuần.</p>
+                </div>
+
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Email của bạn" required>
+                    <button type="submit">Đăng ký</button>
+                </form>
+            </div>
+        </section>
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-links">
+                    <a href="#">Liên hệ</a>
+                    <a href="#">Điều khoản</a>
+                    <a href="#">Tuyển dụng</a>
+                    <a href="#">Về chúng tôi</a>
+                </div>
+
+                <div class="footer-social">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+        </footer>
+    <script src="../JS/landingpage.js"></script>
+    <div id="toast-container"></div>
+    <p class="copyright">
+            &copy; 2026 RikkeiEdu. Tất cả quyền được bảo mật.
+        </p>
+</body>
+
+</html>

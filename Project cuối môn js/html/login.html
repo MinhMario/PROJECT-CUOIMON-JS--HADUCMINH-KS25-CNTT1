@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/login.css">
+  </head>
+  <body>
+    <header class="top-navi">
+      <div class="logo">
+        <img src="../pic/Icon.png" />
+        <h1>
+          <span style="color: white">Rikkei</span
+          ><span style="color: red"> Cinema</span>
+        </h1>
+      </div>
+      <nav class="navbar">
+        <a href="../html/landingpage.html">Trang Chủ</a>
+        <a href="">Thông Tin</a>
+        <a href="">Liên Hệ</a>
+        <a href="./login.html">
+          <button class="loginBtn">Đăng nhập</button>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <form class="loginForm">
+        <div class="banner">
+          <img src="../pic/Background.png" alt="Bỏng ngô" />
+        </div>
+        <div class="info">
+          <h2>Chào mừng quay trở <br>lại</h2>
+         
+          <div class="input-wrapper">
+             <label for="email" class="title">Email</label>
+            <input
+              type="email"
+              class="person"
+              id="email"
+              placeholder="Nhập email của bạn"
+            />
+            <span class="input-icon" onclick="togglePassword()">
+              <img src="../pic/Icon (4).png" id="eyeIcon" />
+            </span>
+          </div>
+          <p class="email-error"></p>
+         
+          <div class="input-wrapper">
+             <label for="password" class="title">Mật khẩu</label>
+            <input
+              type="password"
+              class="person"
+              id="password"
+              placeholder="Nhập mật khẩu của bạn"
+            />
+            <span class="input-icon" onclick="togglePassword()">
+              <img src="../pic/Icon (5).png" id="eyeIcon" />
+            </span>
+          </div>
+          <p class="pass-error"></p>
+          <p class="wrong-error">Email hoặc mật khẩu không chính xác</p>
+        </div>
+        <div class="password-option">
+          <div class="check">
+            <input type="checkbox" class="checkbox" />
+            <p>Ghi nhớ đăng nhập</p>
+          </div>
+          <a
+            href=""
+            style="color: rgba(187, 155, 156, 1); text-decoration: none"
+            >Quên mật khẩu?</a
+          >
+        </div>
+        <button class="loginSbmt" onclick="login(event)">
+          Đăng nhập <img src="../pic/Icon (1).png" />
+        </button>
+        <div class="toRegister">
+          <p><span style="color: rgba(187, 155, 156, 1)">
+            Bạn chưa có tài khoản?</span><a
+              href="./register.html"
+              style="color: #e70814; text-decoration: none"
+            >
+              Đăng ký ngay</a>
+          </p>
+        </div>
+      </form>
+    </main>
+    <script src="../js/login.js"></script>
+  </body>
+</html>

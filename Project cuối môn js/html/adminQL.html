@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý phim</title>
+    <link rel="stylesheet" href="../css/adminQL.css">
+</head>
+<body>
+    <section class="first">
+      <div class="logo">
+            <img src="../pic/Icon.png">
+            <h1><span style="color: white;">Rikkei</span><span style="color: red;"> Cinema</span></h1>
+             </div>
+             <br>
+             <div class="Typo">
+                <p style="color: red;"id="film-admin"><img src="../pic/Icon (7).png">Quản lý phim</p>
+                <p id="ticket-admin"><img src="../pic/Icon (8).png">Quản lý vé</p>
+             </div>
+            <div class="admin">
+                <img src="../pic/Image+Border.png">
+                <div class="info">
+                    <h3 style="color: white;">Admin quản lý</h3>
+                    <p style="color:  rgba(148, 163, 184, 1);">LQTuan@rikkei.edu.vn</p>
+                </div>
+                <div class="logout">
+                   <button class="logout-btn"><img src="../pic/Icon (6).png"></button> 
+                </div>
+            </div>
+            </section>
+            <main class="second">
+                <div class="title">
+                    <section class="title-name">
+                <h1>Quản lý danh sách phim</h1>
+                <p>Xem chỉnh sửa và quản lý tất cả các phim trên hệ thống</p>
+                </section>
+                <section class="search">
+                     <img src="../pic/Icon (10).png">
+                    <input type="text" id="searchFilm" placeholder="Tìm tên phim...">
+                    <button class="addFilm"> + Thêm phim mới</button>
+                </section>
+                </div>
+                <div class="tabs">
+                 <!-- <button class="tab active" onclick="setActive(this)">Tất cả (24)</button>
+                 <button class="tab" onclick="setActive(this)">Đang chiếu (8)</button>
+               <button class="tab" onclick="setActive(this)">Sắp chiếu (5)</button>
+                 <button class="tab" onclick="setActive(this)">Đã chiếu (11)</button> -->
+                </div>
+                <div class="content">
+                <table class="film-table">
+  <thead>
+    <tr>
+      <th>Ảnh bìa</th>
+      <th>Tên phim</th>
+      <th>Thể loại</th>
+      <th>Thời lượng</th>
+      <th>Ngày khởi chiếu</th>
+      <th>Trạng thái</th>
+      <th>Thao tác</th>
+    </tr>
+  </thead>
+  <tbody class="tbody">
+  <!-- <tr>
+    <td><img class="film-poster" src="../pic/Dune Poster.png" alt="Dune: Part Two"></td>
+    <td>
+      <div class="film-title">Dune: Part Two</div>
+      <div class="film-sub">Hành tinh cát: Phần hai</div>
+    </td>
+    <td><span class="badge">Hành động</span><span class="badge">Viễn tưởng</span></td>
+    <td>166 phút</td>
+    <td>01/03/2024</td>
+    <td><span class="status s-playing">Đang chiếu</span></td>
+    <td>
+      <button class="btn-icon" title="Sửa"><img src="../pic/Container.png"></button>
+      <button class="btn-icon btn-del" title="Xóa"><img src="../pic/Icon (11).png"></button>
+    </td>
+  </tr> -->
+
+</tbody>
+<tfoot class="tfoot">
+    <tr>
+        <td colspan="7" class="pro">
+  <div class="pagination">
+  <span class="page-info"></span>
+  <div class="page-btns">  </div>
+</div>
+</td>
+</tr>
+</tfoot>
+</table>
+</div>
+     <div id="logoutModal" class="modal">
+  <div class="modal-content">
+    <h3>Bạn có chắc chắn muốn đăng xuất?</h3>
+    <div class="modal-actions">
+      <button class="btn-confirm" onclick="logout()">Đăng xuất</button>
+      <button class="btn-cancel" onclick="closeModal()">Hủy</button>
+    </div>
+  </div>
+</div>
+<div id="deleteFilm" class="modal">
+  <div class="modal-content">
+    <h3>Bạn có chắc chắn muốn xoá phim?</h3>
+    <div class="modal-actions">
+      <button class="btn-confirm" onclick="deleteMovie()">Xoá</button>
+      <button class="btn-cancel" onclick="closeDelete()">Hủy</button>
+    </div>
+  </div>
+</div>
+
+<section id="addFilmModal" class="modal">
+  <div class="addFilmModal-content">
+    <div class="modal-header">
+      <h2>Thêm Phim Mới</h2>
+      <span class="btn-close" onclick="closeAdd()">✕</span>
+    </div>
+    <hr>
+
+    <div class="field-full">
+      <label>Tên phim <span class="required">*</span></label>
+      <input type="text" id="film-name" placeholder="Nhập tên phim">
+      <p class="error" id="error-name"></p>
+    </div>
+
+    <div class="field-row">
+      <div class="field-half">
+        <label>Thể loại <span class="required">*</span></label>
+        <select id="genre">
+          <option value="">Chọn thể loại</option>
+          <option value="Hành động">Hành động</option>
+          <option value="Kinh dị">Kinh dị</option>
+          <option value="Lãng mạn">Lãng mạn</option>
+          <option value="Hoạt hình">Hoạt hình</option>
+        </select>
+        <p class="error" id="error-genre"></p>
+      </div>
+      <div class="field-half">
+        <label>Thời lượng (phút) <span class="required">*</span></label>
+        <input type="number" id="film-duration" placeholder="Ví dụ: 120">
+        <p class="error" id="error-duration"></p>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-half">
+        <label>Ngày khởi chiếu <span class="required">*</span></label>
+        <input type="date" id="film-date">
+        <p class="error" id="error-date"></p>
+      </div>
+      <div class="field-half">
+        <label>Trạng thái</label>
+        <select id="status" name="status">
+          <option value="1">Đang chiếu</option>
+          <option value="0">Đã chiếu</option>
+          <option value="2">Sắp chiếu</option>
+        </select>
+        <p class="error" id="error-status"></p>
+      </div>
+    </div>
+
+    <div class="field-full">
+      <label>Giá vé <span class="required">*</span></label>
+      <input type="number" id="film-price" placeholder="Nhập giá vé ....">
+      <p class="error" id="error-price"></p>
+    </div>
+
+    <div class="field-full">
+      <label>URL Ảnh bìa</label>
+      <div class="image-url-row">
+        <input type="text" id="imageUrl" placeholder="https://example.com/poster.jpg">
+        <input type="file" id="imageFile" accept="image/*" style="display:none" onchange="previewImage()">
+        <button class="btn-upload" onclick="document.getElementById('imageFile').click()">Tải Ảnh</button>
+        <img id="imagePreview" style="display:none; width:100px; margin-top:8px;">
+      </div>
+      <p class="error" id="error-imageUrl"></p>
+    </div>
+
+    <div class="field-full">
+      <label>Mô tả ngắn</label>
+      <textarea rows="4" id="film-description" placeholder="Nhập tóm tắt nội dung phim..."></textarea>
+      <p class="error" id="error-description"></p>
+    </div>
+
+    <div class="modal-add-actions">
+      <button class="btn-cancels" onclick="closeAdd()">Hủy</button>
+      <button class="btn-add" onclick="addMovie()">+ Thêm mới</button>
+    </div>
+
+  </div>
+</section>
+
+<section id="updateFilmModal" class="modal">
+  <div class="addFilmModal-content">
+    <div class="modal-header">
+      <h2>Cập Nhật Thông Tin Phim</h2>
+      <span class="btn-close" onclick="closeUpdate()">✕</span>
+    </div>
+    <hr>
+
+    <div class="field-row">
+      <div class="field-half">
+        <label>Tên phim</label>
+        <input type="text" id="update-name" placeholder="Nhập tên phim">
+        <p class="error" id="update-error-name"></p>
+      </div>
+      <div class="field-half">
+        <label>Thể loại</label>
+        <select id="update-genre">
+          <option value="Hành động">Hành động</option>
+          <option value="Kinh dị">Kinh dị</option>
+          <option value="Lãng mạn">Lãng mạn</option>
+          <option value="Hoạt hình">Hoạt hình</option>
+        </select>
+        <p class="error" id="update-error-genre"></p>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-half">
+        <label>Thời lượng (phút)</label>
+        <input type="number" id="update-duration" placeholder="Ví dụ: 120">
+        <p class="error" id="update-error-duration"></p>
+      </div>
+      <div class="field-half">
+        <label>Ngày khởi chiếu</label>
+        <input type="date" id="update-date">
+        <p class="error" id="update-error-date"></p>
+      </div>
+    </div>
+
+    <div class="field-full">
+      <label>Mô tả ngắn</label>
+      <textarea id="update-description" placeholder="Nhập tóm tắt nội dung phim..."></textarea>
+      <p class="error" id="update-error-description"></p>
+    </div>
+
+    <div class="field-full">
+      <label>URL Ảnh bìa</label>
+      <div class="image-url-row">
+        <input type="text" id="update-image" placeholder="https://example.com/poster.jpg">
+      </div>
+      <p class="error" id="update-error-imageUrl"></p>
+    </div>
+
+    <div class="field-full">
+      <label>Trạng thái</label>
+      <select id="update-status">
+        <option value="0">Đã chiếu</option>
+        <option value="1">Đang chiếu</option>
+        <option value="2">Sắp chiếu</option>
+      </select>
+      <p class="error" id="update-error-status"></p>
+    </div>
+
+    <div class="field-full">
+      <label>Giá vé</label>
+      <input type="number" id="update-price" placeholder="Nhập giá vé...">
+      <p class="error" id="update-error-price"></p>
+    </div>
+
+    <div class="modal-add-actions">
+      <button class="btn-cancels" onclick="closeUpdate()">Hủy</button>
+      <button class="btn-add" onclick="updateFilm()">🖊 Cập nhật</button>
+    </div>
+  </div>
+</section>
+<script src="../js/adminQL.js"></script>
+</body>
+</html>

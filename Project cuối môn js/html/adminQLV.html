@@ -1,0 +1,325 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Quản lý vé</title>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="../css/adminQLV.css">
+  </head>
+  <body>
+      <section class="first">
+        <div class="logo">
+              <img src="../pic/Icon.png">
+              <h1><span style="color: white;">Rikkei</span><span style="color: red;"> Cinema</span></h1>
+              </div>
+              <br>
+              <div class="Typo">
+                  <p id="film-admin"><img src="../pic/Icon (7).png";>Quản lý phim</p>
+                  <p style="color: red; background-color: #471315;" id="ticket-admin"><img src="../pic/Icon (13).png" >Quản lý vé</p>
+              </div>
+              <div class="admin">
+                  <img src="../pic/Image+Border.png">
+                  <div class="info">
+                      <h3 style="color: white;">Admin quản lý</h3>
+                      <p style="color:  rgba(148, 163, 184, 1);">LQTuan@rikkei.edu.vn</p>
+                  </div>
+                  <div class="logout">
+                    <button class="logout-btn"><img src="../pic/Icon (6).png"></button> 
+                  </div>
+              </div>
+              </section>
+              <main class="second">
+                  <div class="title">
+                      <section class="title-name">
+                  <h1>Quản lý vé đã đặt</h1>
+                  </section>
+                  <section class="search">
+                      <img src="../pic/Icon (10).png">
+                      <input type="text" id="searchFilm"  placeholder="Tìm kiếm mã vẽ, tên khách...">
+                      
+                  </section>
+                  <div class="bell">
+                            <img src="../pic/Icon (12).png">
+                      </div>
+                  </div>
+                  <div class="tabs">
+                  <div class="tab" id="money">
+                      <!-- <p>Tổng vé hôm nay</p> -->
+                      <!-- <h1 id="totalTicket">152</h1>
+                      <p id="count">+12% so với hôm qua</p> -->
+                  </div>
+                  <div class="tab" id="up">
+                      <!-- <p>Doanh thu ngày</p>
+                      <h1 id="totalTicket">12.5tr<span>đ</span></h1>
+                      <p id="count">+5% so với mục tiêu</p> -->
+                  </div>
+                  <div class="tab" id="waiting">
+                      <!-- <p>Vé chờ xác nhận</p>
+                      <h1 id="totalTicket">5</h1>
+                      <p id="count">! Cần xử lý ngay</p> -->
+                  </div>
+                  </div>
+                  <button class="book">
+                      + Đặt vé
+                  </button>
+                  <div class="content">
+                  <table class="film-table">
+    <thead>
+      <tr>
+        <th>Mã vé</th>
+        <th>Khách hàng</th>
+        <th>Phim</th>
+        <th>Suất chiếu</th>
+        <th>Ghế</th>
+        <TH>Tổng tiền</TH>
+        <th>Trạng thái</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody class="tbody">
+    <tr>
+      <!-- <td id="code"></td>
+      <td>
+        <div class="film-title"></div>
+        <div class="film-sub"></div>
+      </td>
+      <td class="movies"></td>
+      <td class="screening"><span class="date"></span></td>
+      <td class="badge">12</td>
+      <td class="total"></td>
+      <td><span class="status s-playing">Đang chiếu</span></td>
+      <td>
+        <button class="btn-icon" title="Sửa"><img src="../pic/Container.png"></button>
+        <button class="btn-icon btn-del" title="Xóa"><img src="../pic/Icon (11).png"></button>
+      </td>
+    </tr> -->
+
+  </tbody>
+  <tfoot>
+      <tr>
+          <td colspan="7" class="pro">
+  <div class="pagination">
+    <span class="page-info"></span>
+    <div class="page-btns">
+      <!-- <button class="pager">&lsaquo;</button>
+      <button class="pager active">1</button>
+      <button class="pager">2</button>
+      <button class="pager">3</button>
+      <button class="pager">…</button>
+      <button class="pager">5</button>
+      <button class="pager">&rsaquo;</button> -->
+    </div>
+  </div>
+  </td>
+  </tr>
+  </tfoot>
+  </table>
+  </div>
+      <div id="logoutModal" class="modal">
+    <div class="modal-content">
+      <h3>Bạn có chắc chắn muốn đăng xuất?</h3>
+      <div class="modal-actions">
+        <button class="btn-confirm" onclick="logout()">Đăng xuất</button>
+        <button class="btn-cancel" onclick="closeModal()">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+
+  <section id="addBookingModal" class="modal">
+    <div class="modal-content-booking">
+      <div class="modal-header">
+        <h2>Thêm Mới Đặt Vé</h2>
+        <span class="btn-close" onclick="closeBooking()">✕</span>
+      </div>
+
+      <div class="field-full">
+        <label>Chọn khách hàng</label>
+        <div class="input-with-icon">
+          <span class="icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </span>
+          <select id="customerName" placeholder="Tìm kiếm tên hoặc SĐT...">
+            </select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-half">
+          <label>Chọn phim</label>
+          <div class="input-with-icon">
+            <span class="icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
+            </span>
+            <select id="film">
+              <!-- <option value="">Chọn phim đang chiếu...</option>
+              <option value="1">Avatar 2</option> -->
+            </select>
+          </div>
+        </div>
+        <div class="field-half">
+          <label>Chọn suất chiếu</label>
+          <div class="input-with-icon">
+              <input type="datetime-local" id="showtime" >
+          </div>
+        </div>
+      </div>
+
+      <div class="field-full">
+        <label>Chọn ghế</label>
+        <div class="input-with-icon">
+          <span class="icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v3"></path><path d="M20 18v3"></path><path d="M5 14h14a2 2 0 0 1 2 2v2H3v-2a2 2 0 0 1 2-2z"></path><path d="M6 14V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8"></path></svg>
+          </span>
+          <input type="text" id="seatsInput" value="F5, F6" oninput="calculatePrice()">
+        </div>
+        <span class="helper-text">Phân cách các ghế bằng dấu phẩy</span>
+      </div>
+
+      <div class="field-row">
+        <div class="field-half">
+          <label>Phương thức thanh toán</label>
+          <div class="input-with-icon">
+            <span class="icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
+            </span>
+            <select id="paymentMethod">
+              <option value="cash">Tiền mặt</option>
+              <option value="card">Chuyển khoản</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-half" id="paymentStatus">
+          <label>Trạng thái thanh toán</label>
+          <div class="input-with-icon">
+            <span class="icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </span>
+            <select>
+              <option value="paid">Đã thanh toán</option>
+              <option value="unpaid">Chưa thanh toán</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hộp Tổng Tiền -->
+      <div class="summary-box">
+        <div class="summary-left">
+          <div class="summary-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          </div>
+          <div class="summary-info">
+            <span class="summary-label">TỔNG TIỀN DỰ KIẾN</span>
+            <span id="totalAmount" class="summary-amount">240.000 đ</span>
+          </div>
+        </div>
+        <div class="summary-right">
+          <span>2 vé x 120.000 đ</span>
+          <span>Đã bao gồm VAT</span>
+        </div>
+      </div>
+
+      <div class="modal-footer-actions">
+        <button class="btn-cancels" onclick="closeBooking()">Hủy</button>
+        <button class="btn-add btn-confirm-booking" onclick="addTicket()" >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Xác nhận đặt vé
+        </button>
+      </div>
+
+    </div>
+  </section>
+  <section id="cancelConfirmModal" class="modal">
+    <div class="modal-content-confirm">
+      <div class="warning-icon">⚠️</div>
+      <h2>Xác nhận hủy vé</h2>
+      <p class="confirm-text">Bạn có chắc chắn muốn hủy và xóa vé mã này không?</p>
+      <p class="confirm-subtext">Hành động này sẽ giải phóng ghế ngồi và không thể hoàn tác.</p>
+      
+      <div class="modal-actions-center">
+        <button class="btn-outline" onclick="closeModal()">Đóng</button>
+        <button class="btn-primary" onclick="deleteTickets()">Xác nhận hủy</button>
+      </div>
+    </div>
+  </section>
+
+ <section id="updateBookingModal" class="modal"> 
+  <div class="modal-content-booking">
+    <div class="modal-header-update">
+      <div>
+        <h2>Cập Nhật Thông Tin Vé</h2>
+        <p class="ticket-id" id="update-ticket-code">Mã vé: #TK-88293</p>
+      </div>
+      <span class="btn-close" onclick="closeUpdateModal()">✕</span>
+    </div>
+
+    <div class="field-full">
+      <label>Khách hàng</label>
+      <div class="input-with-icon">
+        <span class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </span>
+        <input type="text" id="update-name" readonly style="color: #aaa; cursor: not-allowed;">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-half">
+        <label>Phim</label>
+        <div class="input-with-icon">
+             <input type="text" id="update-film" readonly style="color: #aaa; cursor: not-allowed;"></input>
+        </div>
+      </div>
+      <div class="field-half">
+  <label>Chọn suất chiếu</label>
+  <div class="input-with-icon">
+      <input type="datetime-local" id="update-showtime">
+  </div>
+</div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-half">
+        <label>Vị trí ghế</label>
+        <div class="input-with-icon">
+          <input type="text" id="update-seat" oninput="calculateUpdatePrice()">
+        </div>
+      </div>
+      <div class="field-half">
+        <label>Trạng thái thanh toán</label>
+        <div class="input-with-icon">
+          <select id="update-status">
+            <option value="true">Đã thanh toán</option>
+            <option value="false">Chưa thanh toán</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-full">
+      <label>Ghi chú</label>
+      <textarea class="textarea-note" id="update-description" placeholder="Nhập ghi chú của admin..."></textarea>
+    </div>
+
+    <div class="summary-box-update">
+      <span class="seat-count" id="update-seat-count">Tổng số ghế: 0</span>
+      <div class="price-info">
+        <span class="price-label">Tổng tiền thanh toán</span>
+        <span class="price-amount" id="update-total-amount">0đ</span>
+      </div>
+    </div>
+
+    <div class="modal-footer-update">
+      <button class="btn-cancel-update" onclick="closeUpdateModal()">Hủy</button>
+      <button class="btn-save-update" onclick="editTicket()">Lưu thay đổi</button>
+    </div>
+  </div>
+</section>
+  <script src="../js/adminQLV.js"></script>
+  </body>
+
+  </html>
