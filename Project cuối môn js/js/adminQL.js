@@ -137,14 +137,10 @@ let currentPage = 1;
 
 function renderPagination() {
   const totalPages = getTotalPages(); 
-
-
   const start = (currentPage - 1) * itemsPerPage + 1;
   const end   = Math.min(currentPage * itemsPerPage, filteredMovies.length);
   document.querySelector(".page-info").innerHTML =
     `Hiển thị <b>${start}–${end}</b> trên <b>${filteredMovies.length}</b> phim`;
-
-
   let pages = [];
   for (let i = 1; i <= totalPages; i++) {
     if (
@@ -159,12 +155,8 @@ function renderPagination() {
       pages.push("...");
     }
   }
-
-
   let html = "";
-
   html += `<button class="pager" id="btn-prev" ${currentPage === 1 ? "disabled" : ""}>&lsaquo;</button>`;
-
   for (let p of pages) {
     if (p === "...") {
       html += `<button class="pager" disabled>…</button>`;
@@ -258,10 +250,10 @@ if (!isValid) return;
     ticketPrice:price,
   }
   movies.push(newFilm);
-  localStorage.setItem("movies",JSON.stringify(movies));
-  renderTable();
-  renderPagination();
-   document.getElementById("addFilmModal").style.display="none";
+  localStorage.setItem("movies", JSON.stringify(movies))
+  filterByCategory(currentFilter);
+  renderCategory();
+  document.getElementById("addFilmModal").style.display = "none";
 }
 isEdit=null;
 function editFilm(id){
@@ -319,12 +311,12 @@ if (!isValid) return;
     result.description=description;
     result.ticketPrice=price;
   }
-  renderTable();
-  renderPagination();
-  renderCategory()
-    filterByCategory(currentFilter);
-  localStorage.setItem("movies",JSON.stringify(movies));
-   document.getElementById("updateFilmModal").style.display="none";
+ localStorage.setItem("movies", JSON.stringify(movies));
+  
+  filterByCategory(currentFilter); 
+  renderCategory();
+  
+  document.getElementById("updateFilmModal").style.display = "none";
 }
 function closeAdd(){
     document.querySelector("#addFilmModal").style.display = "none";
@@ -392,11 +384,13 @@ function deleteMovie() {
       break;
     }
   }
-  renderTable();
-  renderPagination();
-  document.getElementById("deleteFilm").style.display = "none";
   localStorage.setItem("movies", JSON.stringify(movies));
-  currentDeleteId = null; 
+  
+  filterByCategory(currentFilter);
+  renderCategory(); 
+  
+  document.getElementById("deleteFilm").style.display = "none";
+  currentDeleteId = null;
 }
 function closeDelete() {
   document.getElementById("deleteFilm").style.display = "none";
